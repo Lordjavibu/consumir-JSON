@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+        div {
+            display: flex; justify-content: space-around; text-align: center;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>videojuegos</h1>
+    <div id="caja1">
+    <form action="">
+        <p><label for="">Nombre:</label> <input type="text" name="nombre0" id="nombre0"></p>
+        <p><label for="">Plataforma:</label> <input type="text" name="plataforma0" id="plataforma0"></p>
+        <p><label for="">Género:</label> <input type="text" name="genero0" id="genero0"></p>
+        <p><label for="">Lanzamiento:</label> <input type="number" name="lanzamiento0" id="lanzamiento0"></p>
+    </form><br><br>
+    <form action="">
+        <p><label for="">Nombre:</label> <input type="text" name="nombre1" id="nombre1"></p>
+        <p><label for="">Plataforma:</label> <input type="text" name="plataforma1" id="plataforma1"></p>
+        <p><label for="">Género:</label> <input type="text" name="genero1" id="genero1"></p>
+        <p><label for="">Lanzamiento:</label> <input type="number" name="lanzamiento1" id="lanzamiento1"></p>
+    </form><br><br>
+    <form action="">
+        <p><label for="">Nombre:</label> <input type="text" name="nombre2" id="nombre2"></p>
+        <p><label for="">Plataforma:</label> <input type="text" name="plataforma2" id="plataforma2"></p>
+        <p><label for="">Género:</label> <input type="text" name="genero2" id="genero2"></p>
+        <p><label for="">Lanzamiento:</label> <input type="number" name="lanzamiento2" id="lanzamiento2"></p>
+    </form></div>
+    <script>
+        fetch('miJuegos.json')
+        .then(response => response.json())
+        .then(juegos => {
+            document.getElementById('nombre0').value = juegos.juegos[0].nombre;
+            document.getElementById('plataforma0').value = juegos.juegos[0].plataforma;
+            document.getElementById('genero0').value = juegos.juegos[0].genero;
+            document.getElementById('lanzamiento0').value = juegos.juegos[0].lanzamiento;
+            document.getElementById('nombre1').value = juegos.juegos[1].nombre;
+            document.getElementById('plataforma1').value = juegos.juegos[1].plataforma;
+            document.getElementById('genero1').value = juegos.juegos[1].genero;
+            document.getElementById('lanzamiento1').value = juegos.juegos[1].lanzamiento;
+            document.getElementById('nombre2').value = juegos.juegos[2].nombre;
+            document.getElementById('plataforma2').value = juegos.juegos[2].plataforma;
+            document.getElementById('genero2').value = juegos.juegos[2].genero;
+            document.getElementById('lanzamiento2').value = juegos.juegos[2].lanzamiento;
+        });
+    </script>
+</body>
+</html>
